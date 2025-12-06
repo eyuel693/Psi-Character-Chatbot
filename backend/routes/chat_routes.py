@@ -1,0 +1,47 @@
+from flask import Blueprint, request, jsonify, current_app
+from services.chatbot_service import get_chatbot_response
+from services.psi_engine import calculate_emotions, evaluate_ffm_traits
+from utils.logger import get_logger
+
+logger = get_logger()
+chat_bp = Blueprint("chat", __name__)
+
+@chat_bp.route("/chat", methods=["POST"])
+def chat():
+    payload = request.get_json() or {}
+    user_input = payload.get("user_input") or payload.get("message")
+    chat_history = payload.get("chat_history", [])
+    psi_params = payload.get("psi_params")
+    session_id = payload.get("session_id", current_app.config.get("SESSION_ID_DEFAULT", "default"))
+    persona = payload.get("persona", "JO-EL")
+
+    if not user_input or not psi_params:
+        logger.warning("Missing parameters in /chat request")
+        return jsonify({"error": "user_input and psi_params required"}), 400
+
+    response_text, updated_history, updated_psi = get_chatbot_response(user_input, chat_history, psi_params, session_id=session_id, persona=persona)
+    emotions = calculate_emotions(updated_psi)
+    ffm_traits = evaluate_ffm_traits(updated_psi, updated_history)
+
+    return jsonify({
+        "response": response_text,
+        "chat_history": updated_history,
+        "psi_params": updated_psi,
+        "emotions": emotions,
+        "ffm_traits": ffm_traits
+    }), 200
+
+@chat_bp.route("/update_psi", methods=["POST"])
+def update_psi():
+    payload = request.get_json() or {}
+    psi_params = payload.get("psi_params")
+    if not psi_params:
+        return jsonify({"error": "psi_params required"}), 400
+    # clamp values 1-10
+    for k in psi_params.keys():
+        try:
+            psi_params[k] = max(1, min(10, int(psi_params[k])))
+        except Exception:
+            psi_params[k] = 5
+    logger.info("PSI updated: %s", psi_params)
+    return jsonify({"psi_params": psi_params}), 200
