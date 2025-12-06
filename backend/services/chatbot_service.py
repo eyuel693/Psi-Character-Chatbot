@@ -21,7 +21,7 @@ def reset_session(session_id="default"):
     _sessions[session_id] = ChatMessageHistory()
     return _sessions[session_id]
 
-def get_chatbot_response(user_input, chat_history=None, psi_params=None, session_id="default", persona="JO-EL"):
+def get_chatbot_response(user_input, chat_history=None, psi_params=None, session_id="default", persona="user"):
     if chat_history is None:
         chat_history = []
     if psi_params is None:
@@ -58,7 +58,7 @@ def get_chatbot_response(user_input, chat_history=None, psi_params=None, session
     try:
         # Invoke the chain; session id used inside RunnableWithMessageHistory
         result = chain_with_history.invoke({"input": user_input}, config={"configurable": {"session_id": session_id}})
-        # result may be a ChatMessage or similar — access .content or str
+        
         resp_text = getattr(result, "content", str(result))
 
         # Build updated history array from session storage
