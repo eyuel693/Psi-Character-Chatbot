@@ -1,0 +1,8 @@
+Flask==3.0.3
+Flask-Cors==4.0.2
+langchain==0.3.25
+langchain-ollama==0.3.3
+langchain-core==0.3.65
+langchain-community==0.3.25
+python-dotenv==1.0.1
+gunicorn==22.0.0
