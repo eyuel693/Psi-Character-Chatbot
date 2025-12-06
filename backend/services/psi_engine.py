@@ -1,5 +1,3 @@
-# psi_engine.py - calculate emotional metrics and FFM mapping
-
 default_psi_params = {
     "valence": 6,
     "arousal": 7,
