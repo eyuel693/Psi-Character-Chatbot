@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Psi Character Bot — interactive chatbot with adjustable Psi parameters, emotion visualizer, and persistence." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+
+    <!-- Favicons / manifest -->
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Content Security Policy (adjust as needed for additional hosts) -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com  ; font-src 'self' https://fonts.gstatic.com   ;">
+
+    <!-- Preconnect + preload Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com  " crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com  " crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter  :wght@400;600&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter  :wght@400;600&display=swap" rel="stylesheet" />
+
+    <title>Psi Character Bot</title>
+
+    <style>
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+                sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <noscript>
+        This application requires JavaScript to run. Please enable JavaScript in your browser.
+    </noscript>
+
+  
+    <div id="global-status" aria-live="polite" aria-atomic="true"
+        style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Ready</div>
+
+    <div id="root" aria-label="Psi Character Bot root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
