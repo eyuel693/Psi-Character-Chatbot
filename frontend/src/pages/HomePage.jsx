@@ -6,7 +6,7 @@ import EmotionVisualizer from "../components/EmotionVisualizer";
 import { sendChatMessage, updatePsiParams } from "../api/chatAPI";
 import "./homePage.css";
 
-
+// Default Psi parameters
 const DEFAULT_PSI = {
   valence: 6,
   arousal: 7,
@@ -16,7 +16,7 @@ const DEFAULT_PSI = {
   securing_rate: 4,
 };
 
-
+// Local storage key for persistence
 const LOCALSTORAGE_KEY = "psiCharacterBot_v1";
 
 const HomePage = () => {
@@ -57,9 +57,7 @@ const HomePage = () => {
 
   // Helper to add timestamps to chat messages
   const withTimestamps = (arr) =>
-    arr.map((m) =>
-      m.timestamp ? m : { ...m, timestamp: new Date().toISOString() }
-    );
+    arr.map((m) => (m.timestamp ? m : { ...m, timestamp: new Date().toISOString() }));
 
   // Handle sending a user message
   const handleSendMessage = async (text) => {
@@ -77,7 +75,8 @@ const HomePage = () => {
       const response = await sendChatMessage(text, chatHistory, psiParams);
 
       if (response) {
-        if (response.chat_history) setChatHistory(withTimestamps(response.chat_history));
+        if (response.chat_history)
+          setChatHistory(withTimestamps(response.chat_history));
         if (response.emotions) setEmotions(response.emotions);
         if (response.ffm_traits) setFfmTraits(response.ffm_traits);
         if (response.psi_params) setPsiParams(response.psi_params);
@@ -138,52 +137,53 @@ const HomePage = () => {
 
   return (
     <div className="layout-container">
-  {/* LEFT PANEL — Psi Sliders */}
-  <div className="left-panel">
-    <div className="panel-header">
-      <h2>Psi Parameters</h2>
-      <div className="status-row">
-        {isUpdating && <span className="status">Updating…</span>}
-        {error && <span className="error">{error}</span>}
+      {/* LEFT PANEL — Psi Sliders */}
+      <div className="left-panel">
+        <div className="panel-header">
+          <h2>Psi Parameters</h2>
+          <div className="status-row">
+            {isUpdating && <span className="status">Updating…</span>}
+            {error && <span className="error">{error}</span>}
+          </div>
+        </div>
+
+        <PsiSliders psiParams={psiParams} onUpdate={handleLocalPsiUpdate} />
+
+        <div className="left-actions">
+          <button className="btn apply-btn" onClick={handleApplyPsi}>
+            Apply PSI
+          </button>
+          <button className="btn" onClick={handleResetPsi} disabled={isUpdating}>
+            Reset Psi
+          </button>
+        </div>
+      </div>
+
+      {/* CENTER PANEL — Chat */}
+      <div className="center-panel">
+        <div className="panel-header">
+          <h1>Psi Character Bot</h1>
+          <div className="status-row">
+            {isSending && <span className="status">Sending…</span>}
+          </div>
+        </div>
+
+        <ChatWindow
+          chatHistory={chatHistory}
+          onSendMessage={handleSendMessage}
+          isSending={isSending}
+        />
+      </div>
+
+      {/* RIGHT PANEL — Emotions + FFM Sliders */}
+      <div className="right-panel">
+        <h2>Emotions</h2>
+        <EmotionVisualizer emotions={emotions} ffmTraits={ffmTraits} />
+
+        <h2>Big Five Traits</h2>
+        <FFMSliders ffmTraits={ffmTraits} onUpdate={handleLocalFfmUpdate} />
       </div>
     </div>
-
-    <PsiSliders psiParams={psiParams} onUpdate={handleLocalPsiUpdate} />
-
-    <div className="left-actions">
-      <button className="btn apply-btn" onClick={handleApplyPsi}>
-        Apply PSI
-      </button>
-      <button className="btn" onClick={handleResetPsi} disabled={isUpdating}>
-        Reset Psi
-      </button>
-    </div>
-  </div>
-
-  {/* CENTER PANEL — Chat */}
-  <div className="center-panel">
-    <div className="panel-header">
-      <h1>Psi Character Bot</h1>
-      <div className="status-row">{isSending && <span className="status">Sending…</span>}</div>
-    </div>
-
-    <ChatWindow
-      chatHistory={chatHistory}
-      onSendMessage={handleSendMessage}
-      isSending={isSending}
-    />
-  </div>
-
-  {/* RIGHT PANEL — Emotions + FFM Sliders */}
-  <div className="right-panel">
-    <h2>Emotions</h2>
-    <EmotionVisualizer emotions={emotions} ffmTraits={ffmTraits} />
-
-    <h2>Big Five Traits</h2>
-    <FFMSliders ffmTraits={ffmTraits} onUpdate={handleLocalFfmUpdate} />
-  </div>
-</div>
-
   );
 };
 
