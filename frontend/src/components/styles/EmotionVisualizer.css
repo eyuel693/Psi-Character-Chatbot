@@ -1,0 +1,46 @@
+.emotion-visualizer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ev-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ev-bar-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-bar-label {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.ev-bar {
+  background-color: #e0e0e0;
+  border-radius: 6px;
+  height: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ev-bar-fill {
+  background: linear-gradient(90deg, #4caf50, #81c784);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 6px 0 0 6px;
+  transition: width 0.3s ease;
+}
+
+.ev-bar-value {
+  font-size: 12px;
+}
